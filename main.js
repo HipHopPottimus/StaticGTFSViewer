@@ -124,7 +124,7 @@ window.addEventListener("load", async () => {
     citySelect.value = city.name;
 
 
-    data = await (await fetch(city.name+".json")).json();
+    data = await (await fetch(city.name.toLocaleLowerCase()+".json")).json();
 
     let mapDisplaySelect = document.getElementById("map-display-select");
     mapDisplaySelect.addEventListener("change", (e) => {
