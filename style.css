@@ -1,0 +1,92 @@
+body {
+    margin: 0;
+    font-family: monospace;
+}
+
+body.dark-theme {
+    color-scheme: dark;
+    color: white;
+}
+
+#map {
+    height: 100vh;
+    width: 100vw;
+    z-index: 1;
+    background-color: white;
+}
+
+.dark-theme #map {
+    background-color: black;
+}
+
+.leaflet-layer {
+    transition: all 0.5s;
+    filter: brightness(0);
+}
+
+.semitransparent-box{
+    background-color: #ffffff7f;
+    padding: 1%;
+    z-index: 2;
+    border-radius: 10px;
+}
+
+.dark-theme .semitransparent-box {
+    background-color: #0000007f;
+}
+
+#legend {
+    position: fixed;
+    top: 50%;
+    transform: translateY(-50%);
+    left: 75%;
+
+    opacity: 0;
+    transition: opacity 1s;
+    transition-delay: 0.5s;
+
+    display: grid;
+    grid-gap: 10px;
+}
+
+#legend h1 {
+    margin-bottom: 0px;
+}
+
+#color-scale-container {
+    width: 100%;
+    position: relative;
+    display: none;
+}
+
+#color-scale {
+    height: 25px;
+}
+
+#color-scale-labels {
+    height: 1em;
+
+}
+
+#color-scale-labels span {
+    position: absolute;
+    transform: translateX(-50%);
+}
+
+.route-number-minmax-input {
+    width: 3em;
+}
+
+#loading-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+
+    opacity: 0;
+    transition: opacity 0.5s;
+
+    font-size: large;
+    transform: translate(-50%,-50%);
+    opacity: 1;
+    text-align: center;
+}
