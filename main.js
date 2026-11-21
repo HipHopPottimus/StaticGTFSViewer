@@ -31,6 +31,17 @@ let mapDisplays = [
         },
     },
     {
+        name: "trains",
+        legendTitle: "Trains",
+        legendSubtitle: "Train routes",
+        colorScale: false,
+        init: () => {},
+        routeStyleFunction: (route) => {
+            if(route.type != 2 && route.type != 0) return null;
+            return {color: "#"+route.color, weight: 4, opacity: 0.1, smoothFactor: 1};
+        },
+    },
+    {
         name: "route-numbers",
         legendTitle: "Bus routes",
         legendSubtitle: "Color indicates route number",
@@ -92,7 +103,8 @@ window.addEventListener("load", async () => {
 
     L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
-        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+        attribution: '&copy; <a href="http://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+        preferCanvas: true
     }).addTo(map);
 
 
@@ -141,10 +153,10 @@ window.addEventListener("load", async () => {
 function addRoute(route, options){
     let polylines = [];
     for(let shape of route.shapes){
-        polylines.push(L.polyline(shape.points, options).addTo(map));
+        polylines.push(L.polyline(shape.points, options).bindPopup(`<p>${route.shortName} ${route.longName}</p>`).addTo(map));
     }
 
-    route.mapLines = new L.FeatureGroup(polylines).bindPopup(`<p>${route.shortName} ${route.longName}</p>`);
+    route.mapLines = new L.FeatureGroup(polylines);
     
     route.mapLines.show = (newStyle) => {
         if(newStyle){
